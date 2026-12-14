@@ -43,7 +43,7 @@ export const products = [
   {
     id: 'choco',
     name: 'Choco Bites',
-    blurb: 'Our energy balls coated in dark cooking chocolate. Still no refined sugar.',
+    blurb: 'Our energy balls coated in dark cooking chocolate.',
     prices: { 250: 1000, 500: 2000 },
   },
   {
