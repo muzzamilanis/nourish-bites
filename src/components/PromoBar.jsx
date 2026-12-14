@@ -5,5 +5,5 @@ export default function PromoBar() {
   const campaign = useCampaign()
   const text = campaign?.promoText || (site.promo?.enabled && site.promo.text)
   if (!text) return null
-  return <div className="promo">{text}</div>
+  return <aside className="promo" aria-label="Announcement">{text}</aside>
 }

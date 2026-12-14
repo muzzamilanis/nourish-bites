@@ -14,7 +14,7 @@ export default function App() {
         <Route path="/build" element={<BuildBox />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <WhatsAppButton />
+      <aside aria-label="Chat on WhatsApp"><WhatsAppButton /></aside>
     </>
   )
 }

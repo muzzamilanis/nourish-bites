@@ -441,3 +441,8 @@ button, input { font: inherit; }
   .summary { scroll-margin-top: 80px; }
 }
 .step-box .qty-row { margin-top: 12px; }
+/* Accessible gold for text on light backgrounds (WCAG AA): small text uses --gold-ink, large text --gold-large. */
+:root { --gold-ink: #7d5f24; --gold-large: #9a7531; }
+.eyebrow, .kicker, .tag { color: var(--gold-ink); }
+.hero h1 em, .step .n { color: var(--gold-large); }
+.campaign .eyebrow { color: var(--gold); }
