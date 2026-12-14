@@ -1,4 +1,4 @@
-import { site, whatsappLink } from '../data/site'
+import { site, whatsappLink } from '../data/site.js'
 
 export default function WhatsAppButton() {
   return (

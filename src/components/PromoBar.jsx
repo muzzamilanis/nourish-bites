@@ -1,6 +1,9 @@
-import { site } from '../data/site'
+import { site } from '../data/site.js'
+import { useCampaign } from './Campaign.jsx'
 
 export default function PromoBar() {
-  if (!site.promo?.enabled || !site.promo.text) return null
-  return <div className="promo">{site.promo.text}</div>
+  const campaign = useCampaign()
+  const text = campaign?.promoText || (site.promo?.enabled && site.promo.text)
+  if (!text) return null
+  return <div className="promo">{text}</div>
 }
