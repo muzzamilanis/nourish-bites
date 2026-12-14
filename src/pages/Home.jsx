@@ -51,7 +51,7 @@ export default function Home() {
             <h2>Our story</h2>
             <p>
               Nourish Bites makes handmade energy bites from nuts, seeds and dates.
-              Every batch is roasted in desi ghee, with no refined sugar.
+              Every batch is roasted in desi ghee, and our Classic bites have no refined sugar.
             </p>
             <p>
               We wanted a snack that is easy to reach for and good to eat. <strong>{site.motto}</strong>{' '}

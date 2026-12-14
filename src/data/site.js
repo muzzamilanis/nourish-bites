@@ -5,7 +5,7 @@ export const site = {
   name: 'Nourish Bites',
   tagline: 'Dry Fruits • Seeds • Dates',
   headline: 'Handmade Energy Bites',
-  subhead: 'Made with nuts, seeds and dates. Roasted in Desi Ghee. No refined sugar.',
+  subhead: 'Made with nuts, seeds and dates. Roasted in Desi Ghee.',
   motto: 'You Ask, We Create & Deliver!',
   city: 'Karachi',
   instagram: 'https://www.instagram.com/thenourish.bites/',
@@ -37,7 +37,7 @@ export const products = [
   {
     id: 'classic',
     name: 'Classic Energy Bites',
-    blurb: 'Our original energy balls: nuts, seeds and dates roasted in desi ghee, coated in coconut.',
+    blurb: 'Our original energy balls: nuts, seeds and dates roasted in desi ghee, coated in coconut. No refined sugar.',
     prices: { 250: 800, 500: 1600 },
   },
   {
