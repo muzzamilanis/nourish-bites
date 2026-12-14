@@ -35,7 +35,8 @@ export const sizes = [
 // Product photos and verified ingredient lists still to be supplied.
 export const shapes = [
   { id: 'balls', label: 'Balls' },
-  { id: 'squares', label: 'Squares' },
+  // surcharge: flat PKR added once to the order total (tentative, owner to confirm). Set 0 to remove.
+  { id: 'squares', label: 'Squares', surcharge: 200 },
 ]
 
 export const products = [
@@ -70,7 +71,7 @@ export const storageNotes = []
 
 export const orderSteps = [
   { n: '01', title: 'Choose your bites', text: 'Classic, Choco or the Combo.' },
-  { n: '02', title: 'Pick a size', text: '250g or 500g, as balls or squares. Prices are on every card.' },
+  { n: '02', title: 'Pick a size', text: '250g or 500g, as balls or squares (squares add a small charge). Prices are on every card.' },
   { n: '03', title: 'Build your order', text: 'Use the order builder to add packs, or tell us what you need.' },
   { n: '04', title: 'Send it on WhatsApp', text: 'Your order message is written for you.' },
   { n: '05', title: 'Confirm delivery', text: 'We confirm your order and delivery details with you.' },
