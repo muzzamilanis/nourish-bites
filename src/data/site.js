@@ -31,8 +31,13 @@ export const sizes = [
 ]
 
 // Prices per pack, in PKR. Source: owner's price list (Dec 2026).
-// Bites are balls by default; Classic and Choco can be made square on request.
+// Bites are balls by default; customers can choose squares on the site or on WhatsApp.
 // Product photos and verified ingredient lists still to be supplied.
+export const shapes = [
+  { id: 'balls', label: 'Balls' },
+  { id: 'squares', label: 'Squares' },
+]
+
 export const products = [
   {
     id: 'classic',
@@ -43,7 +48,7 @@ export const products = [
   {
     id: 'choco',
     name: 'Choco Bites',
-    blurb: 'Our energy balls coated in dark cooking chocolate.',
+    blurb: 'Date-sweetened centre, dark chocolate coating.',
     prices: { 250: 1000, 500: 2000 },
   },
   {
@@ -65,7 +70,7 @@ export const storageNotes = []
 
 export const orderSteps = [
   { n: '01', title: 'Choose your bites', text: 'Classic, Choco or the Combo.' },
-  { n: '02', title: 'Pick a size', text: '250g or 500g. Prices are on every card. Want Classic or Choco as squares? Just ask.' },
+  { n: '02', title: 'Pick a size', text: '250g or 500g, as balls or squares. Prices are on every card.' },
   { n: '03', title: 'Build your order', text: 'Use the order builder to add packs, or tell us what you need.' },
   { n: '04', title: 'Send it on WhatsApp', text: 'Your order message is written for you.' },
   { n: '05', title: 'Confirm delivery', text: 'We confirm your order and delivery details with you.' },

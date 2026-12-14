@@ -65,7 +65,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head" data-reveal="up">
             <h2>Find your favourite</h2>
-            <p>Three ways to enjoy Nourish Bites, each in 250g and 500g packs.</p>
+            <p>Three ways to enjoy Nourish Bites, each in 250g and 500g packs. Made as balls, or as squares if you prefer.</p>
           </div>
           <BoxPreview />
           <div className="grid-3">
