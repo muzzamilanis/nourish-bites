@@ -1,179 +1,216 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import PromoBar from '../components/PromoBar.jsx'
-import BoxPreview from '../components/BoxPreview.jsx'
-import { site, products, sizes, reviews, orderSteps, storageNotes, whatsappLink, formatPrice } from '../data/site'
+import CampaignSection from '../components/Campaign.jsx'
+import Img from '../components/Img.jsx'
+import { site, products, sizes, shapes, reviews, orderSteps, storageNotes, whatsappLink, formatPrice } from '../data/site.js'
+
+const squareCharge = shapes.find((s) => s.surcharge)?.surcharge
+
+function ProductImage({ product }) {
+  if (product.image) {
+    const { src, alt, width, height, caption } = product.image
+    return (
+      <figure className="card-media">
+        <Img src={src} alt={alt} width={width} height={height} sizes="(max-width: 860px) 100vw, 360px" />
+        {caption && <figcaption>{caption}</figcaption>}
+      </figure>
+    )
+  }
+  // The Combo has no photo of its own yet: show the two products it contains, side by side.
+  const parts = Object.keys(product.mix || {}).map((id) => products.find((p) => p.id === id)).filter((p) => p?.image)
+  return (
+    <figure className="card-media card-media--split">
+      {parts.map((p) => <Img key={p.id} src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="(max-width: 860px) 50vw, 180px" />)}
+      <figcaption>Classic + Choco</figcaption>
+    </figure>
+  )
+}
 
 export default function Home() {
+  useEffect(() => { document.title = `${site.name} | Handmade Energy Bites, ${site.city}` }, [])
   return (
     <>
       <PromoBar />
       <Navbar />
 
-      <section className="hero">
-        <div className="top-scene" aria-hidden="true">
-          <span className="top-scene__orb top-scene__orb--gold-a" />
-          <span className="top-scene__orb top-scene__orb--green-a" />
-          <span className="top-scene__orb top-scene__orb--green-b" />
-          <span className="top-scene__orb top-scene__orb--gold-b" />
-        </div>
-        <div className="wrap" style={{ position: 'relative', zIndex: 1 }}>
-          <div className="seal">
-            <div>
-              <img src="/logo.svg" alt="" width="36" height="36" style={{ margin: '0 auto 4px' }} />
-              <small>{site.city}</small>
+      <main>
+        <section className="hero">
+          <div className="wrap hero-grid">
+            <div className="hero-copy">
+              <img className="hero-logo" src={site.logo} alt={`${site.name} logo`} width="132" height="133" />
+              <div className="eyebrow">{site.tagline}</div>
+              <h1>
+                {site.headline}
+                <em>{site.motto}</em>
+              </h1>
+              <p className="lede">{site.subhead} Handmade in {site.city}.</p>
+              <div className="actions">
+                <a className="btn btn-gold" href="#products">Explore products</a>
+                <Link className="btn btn-ghost" to="/build">Build your box</Link>
+              </div>
             </div>
+            <figure className="hero-media">
+              <Img src="/img/boxes-lineup.webp" alt="Nourish Bites boxes of coconut-coated bites with the gift box and paper bag" width={825} height={1100} sizes="(max-width: 860px) 100vw, 520px" priority />
+            </figure>
           </div>
-          <div className="eyebrow">{site.tagline}</div>
-          <h1>
-            {site.headline}
-            <em>{site.motto}</em>
-          </h1>
-          <p className="lede">{site.subhead}</p>
-          <div className="actions">
-            <a className="btn btn-gold" href="#products">Explore products</a>
-            <Link className="btn btn-ghost" to="/build">Build your order</Link>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section" id="story" data-reveal="up">
-        <div className="wrap story">
-          <article className="story-card">
-            <header>
-              <p>Our story</p>
-              <h3>Handmade in {site.city}.</h3>
-            </header>
-            <div className="story-visual" aria-hidden="true" />
-          </article>
-          <div className="story-copy">
-            <h2>Our story</h2>
-            <p>
-              Nourish Bites makes handmade energy bites from nuts, seeds and dates.
-              Every batch is roasted in desi ghee, and our Classic bites have no refined sugar.
-            </p>
-            <p>
-              We wanted a snack that is easy to reach for and good to eat. <strong>{site.motto}</strong>{' '}
-              Orders come straight to us on WhatsApp, and we confirm every one personally.
-            </p>
-          </div>
-        </div>
-      </section>
+        <CampaignSection />
 
-      <section className="section alt" id="products">
-        <div className="wrap">
-          <div className="section-head" data-reveal="up">
-            <h2>Find your favourite</h2>
-            <p>Three ways to enjoy Nourish Bites, each in 250g and 500g packs. Made as balls, or as squares if you prefer.</p>
-          </div>
-          <BoxPreview />
-          <div className="grid-3">
-            {products.map((p, i) => (
-              <article className="card" data-reveal={i % 2 ? 'left' : 'up'} key={p.id}>
-                <h3>{p.name}</h3>
-                <p>{p.blurb}</p>
-                <div className="price-row">
-                  {sizes.map((s) => (
-                    <div key={s.id}>
-                      <b>{s.label}</b> · {formatPrice(p.prices[s.id])}
-                    </div>
-                  ))}
-                </div>
-                <Link className="btn btn-dark" to={`/build?product=${p.id}`}>Order this</Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="gifts" data-reveal="up">
-        <div className="wrap gift-row">
-          <div>
-            <div className="section-head" style={{ margin: '0 0 20px', textAlign: 'left' }}>
-              <h2>Gifts and bulk orders</h2>
+        <section className="section" id="story">
+          <div className="wrap story">
+            <figure className="story-media" data-reveal="up">
+              <Img src="/img/seeds-roasting.webp" alt="Sesame, flax, pumpkin and sunflower seeds in the roasting pot" width={750} height={1000} />
+            </figure>
+            <div className="story-copy" data-reveal="up">
+              <p className="kicker">Our story</p>
+              <h2>Handmade in {site.city}</h2>
               <p>
-                Sending Nourish Bites to someone, or ordering for an office or an event?
-                Message us with what you need and we will put it together.
+                Nourish Bites makes handmade energy bites from nuts, seeds and dates,
+                roasted in desi ghee. Our Classic bites have no refined sugar.
               </p>
-            </div>
-            <div className="actions" style={{ justifyContent: 'flex-start' }}>
-              <a className="btn btn-dark" href={whatsappLink(`Hi ${site.name}! I want to send Nourish Bites as a gift.`)} target="_blank" rel="noreferrer">
-                Ask about a gift
-              </a>
-              <a className="btn btn-ghost" style={{ marginTop: 8 }} href={whatsappLink(`Hi ${site.name}! I want to ask about a bulk or corporate order.`)} target="_blank" rel="noreferrer">
-                Bulk and corporate orders
-              </a>
-            </div>
-          </div>
-          <div className="gift-visual" aria-hidden="true" />
-        </div>
-      </section>
-
-      {reviews.length > 0 && (
-        <section className="section alt" id="reviews" data-reveal="up">
-          <div className="wrap">
-            <div className="section-head">
-              <h2>What customers say</h2>
-            </div>
-            <div className="grid-2">
-              {reviews.map((r) => (
-                <blockquote className="review" key={r.name + r.text}>
-                  <p>“{r.text}”</p>
-                  <footer>— {r.name}{r.source ? `, via ${r.source}` : ''}</footer>
-                </blockquote>
-              ))}
+              <p>
+                We wanted a snack that is easy to reach for and good to eat. <strong>{site.motto}</strong>{' '}
+                Orders come straight to us on WhatsApp, where we confirm your order and delivery details with you.
+              </p>
             </div>
           </div>
         </section>
-      )}
 
-      <section className="section alt" id="order" data-reveal="up">
-        <div className="wrap">
-          <div className="section-head">
-            <h2>How to order</h2>
-            <p>No cart and no account. Choose, message, confirm.</p>
-          </div>
-          <div className="steps">
-            {orderSteps.map((s) => (
-              <article className="step" key={s.n}>
-                <div className="n">{s.n}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {storageNotes.length > 0 && (
-        <section className="section" id="storage" data-reveal="up">
+        <section className="section alt" id="products">
           <div className="wrap">
-            <div className="section-head">
-              <h2>Storage</h2>
+            <div className="section-head" data-reveal="up">
+              <p className="kicker">Our products</p>
+              <h2>Find your favourite Nourish Bites</h2>
+              <p>
+                Three ways to enjoy them, each in 250g and 500g boxes. Made as balls by default, or as squares on request
+                {squareCharge ? ` (+${formatPrice(squareCharge)} per order)` : ''}.
+              </p>
             </div>
             <div className="grid-3">
-              {storageNotes.map((n) => (
-                <article className="note" key={n.title}>
-                  <h3>{n.title}</h3>
-                  <p>{n.text}</p>
+              {products.map((p) => (
+                <article className="card product-card" data-reveal="up" key={p.id}>
+                  <ProductImage product={p} />
+                  <div className="card-body">
+                    <h3>{p.name}</h3>
+                    <p>{p.blurb}</p>
+                    <dl className="price-row">
+                      {sizes.map((s) => (
+                        <div key={s.id}>
+                          <dt>{s.label} <small>(about {s.pieces} pieces)</small></dt>
+                          <dd>{formatPrice(p.prices[s.id])}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <div className="card-actions">
+                      <Link className="btn btn-dark" to={`/build?product=${p.id}`}>Order this</Link>
+                      <a className="text-link" href={whatsappLink(`Hi ${site.name}! I have a question about ${p.name}.`)} target="_blank" rel="noreferrer">Ask on WhatsApp</a>
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>
           </div>
         </section>
-      )}
 
-      <section className="cta-band">
-        <h2>Ready to order?</h2>
-        <p>Build your order and we will receive it on WhatsApp with every pack, size and price listed.</p>
-        <div className="actions">
-          <Link className="btn btn-gold" to="/build">Build your order</Link>
-          <a className="btn btn-ghost" style={{ borderColor: '#f4efe4', color: '#f4efe4' }} href={whatsappLink(`Hi ${site.name}! I want to place an order.`)} target="_blank" rel="noreferrer">
-            Message us
-          </a>
-        </div>
-      </section>
+        <section className="section" id="gifts">
+          <div className="wrap gift-row">
+            <div data-reveal="up">
+              <p className="kicker">Gift boxes</p>
+              <h2 className="h2">Gifts and bulk orders</h2>
+              <p className="muted">
+                Sending Nourish Bites to someone, or ordering for an office or an event?
+                Build a box, add the recipient&apos;s name and your note, and share the link or send it to us on WhatsApp.
+                For anything bigger, message us with what you need and we will put it together.
+              </p>
+              <div className="actions" style={{ justifyContent: 'flex-start' }}>
+                <Link className="btn btn-dark" to="/build?gift=1">Build a gift box</Link>
+                <a className="btn btn-ghost" href={whatsappLink(`Hi ${site.name}! I want to send Nourish Bites as a gift.`)} target="_blank" rel="noreferrer">
+                  Ask about a gift
+                </a>
+                <a className="btn btn-ghost" href={whatsappLink(`Hi ${site.name}! I want to ask about a bulk or corporate order.`)} target="_blank" rel="noreferrer">
+                  Bulk and corporate orders
+                </a>
+              </div>
+            </div>
+            <figure className="gift-media" data-reveal="up">
+              <Img src="/img/gift-box.webp" alt="Nourish Bites gift box with gold ribbon and a thank-you card" width={751} height={1000} />
+            </figure>
+          </div>
+        </section>
+
+        {reviews.length > 0 && (
+          <section className="section alt" id="reviews">
+            <div className="wrap">
+              <div className="section-head">
+                <h2>What customers say</h2>
+              </div>
+              <div className="grid-2">
+                {reviews.map((r) => (
+                  <blockquote className="review" key={r.name + r.text}>
+                    <p>“{r.text}”</p>
+                    <footer>— {r.name}{r.source ? `, via ${r.source}` : ''}</footer>
+                  </blockquote>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section className="section alt" id="order">
+          <div className="wrap">
+            <div className="section-head" data-reveal="up">
+              <p className="kicker">How to order</p>
+              <h2>Choose, message, confirm</h2>
+              <p>No cart and no account. Your order goes straight to us on WhatsApp.</p>
+            </div>
+            <ol className="steps">
+              {orderSteps.map((s) => (
+                <li className="step" key={s.n} data-reveal="up">
+                  <div className="n" aria-hidden="true">{s.n}</div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {storageNotes.length > 0 && (
+          <section className="section" id="storage">
+            <div className="wrap">
+              <div className="section-head">
+                <h2>Storage</h2>
+              </div>
+              <div className="grid-3">
+                {storageNotes.map((n) => (
+                  <article className="note" key={n.title}>
+                    <h3>{n.title}</h3>
+                    <p>{n.text}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section className="cta-band">
+          <h2>Ready to order?</h2>
+          <p>Build your box and we receive it on WhatsApp with every box, size and price listed.</p>
+          <div className="actions">
+            <Link className="btn btn-gold" to="/build">Build your box</Link>
+            <a className="btn btn-ghost-light" href={whatsappLink(`Hi ${site.name}! I want to place an order.`)} target="_blank" rel="noreferrer">
+              Message us
+            </a>
+            <a className="btn btn-ghost-light" href={site.instagram} target="_blank" rel="noreferrer">
+              Follow {site.instagramHandle}
+            </a>
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </>

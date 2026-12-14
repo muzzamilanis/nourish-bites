@@ -4,7 +4,6 @@ import BuildBox from './pages/BuildBox.jsx'
 import NotFound from './pages/NotFound.jsx'
 import WhatsAppButton from './components/WhatsAppButton.jsx'
 import Motion from './components/Motion.jsx'
-import { BuildFab } from './components/BoxPreview.jsx'
 
 export default function App() {
   return (
@@ -15,8 +14,7 @@ export default function App() {
         <Route path="/build" element={<BuildBox />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <BuildFab />
-      <WhatsAppButton />
+      <aside aria-label="Chat on WhatsApp"><WhatsAppButton /></aside>
     </>
   )
 }
