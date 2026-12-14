@@ -31,24 +31,25 @@ export const sizes = [
 ]
 
 // Prices per pack, in PKR. Source: owner's price list (Dec 2026).
+// Bites are balls by default; Classic and Choco can be made square on request.
 // Product photos and verified ingredient lists still to be supplied.
 export const products = [
   {
     id: 'classic',
     name: 'Classic Energy Bites',
-    blurb: 'Our original handmade energy bites with nuts, seeds and dates, roasted in desi ghee.',
+    blurb: 'Our original energy balls: nuts, seeds and dates roasted in desi ghee, coated in coconut.',
     prices: { 250: 800, 500: 1600 },
   },
   {
     id: 'choco',
     name: 'Choco Bites',
-    blurb: 'The chocolate version of our handmade energy bites.',
+    blurb: 'Our energy balls coated in dark cooking chocolate. Still no refined sugar.',
     prices: { 250: 1000, 500: 2000 },
   },
   {
     id: 'combo',
     name: 'Classic + Choco Combo',
-    blurb: 'Classic Energy Bites and Choco Bites together in one pack.',
+    blurb: 'Classic and Choco Bites together in one pack.',
     prices: { 250: 900, 500: 1800 },
   },
 ]
@@ -64,7 +65,7 @@ export const storageNotes = []
 
 export const orderSteps = [
   { n: '01', title: 'Choose your bites', text: 'Classic, Choco or the Combo.' },
-  { n: '02', title: 'Pick a size', text: '250g or 500g. Prices are on every card.' },
+  { n: '02', title: 'Pick a size', text: '250g or 500g. Prices are on every card. Want Classic or Choco as squares? Just ask.' },
   { n: '03', title: 'Build your order', text: 'Use the order builder to add packs, or tell us what you need.' },
   { n: '04', title: 'Send it on WhatsApp', text: 'Your order message is written for you.' },
   { n: '05', title: 'Confirm delivery', text: 'We confirm your order and delivery details with you.' },
