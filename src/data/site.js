@@ -19,7 +19,7 @@ export const site = {
     enabled: true,
     text: 'Handmade in Karachi · Order on WhatsApp',
   },
-  logo: '/img/logo-512.webp',
+  logo: '/img/logo-264.webp',
 }
 
 export const whatsappLink = (text) =>

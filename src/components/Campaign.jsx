@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { products, sizes, formatPrice, whatsappLink } from '../data/site.js'
 import { activeCampaign } from '../lib/campaign.js'
+import Img from './Img.jsx'
 
 export function useCampaign() {
   const { search } = useLocation()
@@ -54,7 +55,7 @@ export default function CampaignSection() {
             {c.bulkText && <a className="btn btn-ghost-light" href={whatsappLink(c.bulkText)} target="_blank" rel="noreferrer">Bulk and corporate</a>}
           </div>
         </div>
-        {img && <img className="campaign-img" src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" />}
+        {img && <Img className="campaign-img" src={img.src} alt={img.alt} width={img.width} height={img.height} />}
       </div>
     </section>
   )

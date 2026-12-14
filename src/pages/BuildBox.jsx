@@ -10,6 +10,11 @@ import {
 } from '../lib/box.js'
 
 const PRESETS = [...products.map((p) => ({ id: p.id, label: p.short || p.name })), { id: 'custom', label: 'Custom' }]
+const STORE_KEY = 'nb-order'
+// Keep the order while the visitor browses away and back (this tab only). A share link always wins.
+function savedOrder() {
+  try { return decodeOrder(new URLSearchParams(sessionStorage.getItem(STORE_KEY) || '')) } catch { return null }
+}
 const FLAVOUR_COLOURS = { classic: 'var(--bite-classic)', choco: 'var(--bite-choco)' }
 
 function Stepper({ value, onDec, onInc, decDisabled, incDisabled, label }) {
@@ -44,18 +49,35 @@ function BoxVisual({ counts, size, shape, onRemove }) {
 export default function BuildBox() {
   const [params] = useSearchParams()
   const shared = useMemo(() => decodeOrder(params), [params])
+  const [restored] = useState(() => (shared ? null : savedOrder()))
+  const start = shared || restored
   const presetParam = products.some((p) => p.id === params.get('product')) ? params.get('product') : 'combo'
 
   const [size, setSize] = useState(sizes[0].id)
   const [counts, setCounts] = useState(() => presetCounts(presetParam, sizes[0].id))
   const [qty, setQty] = useState(1)
-  const [shape, setShape] = useState(shared?.shape || shapes[0].id)
-  const [order, setOrder] = useState(shared?.boxes || [])
-  const [gift, setGift] = useState({ to: shared?.to || '', from: shared?.from || '', note: shared?.note || '' })
-  const [showGift, setShowGift] = useState(Boolean(shared?.to || shared?.from || shared?.note || params.get('gift')))
+  const [shape, setShape] = useState(start?.shape || shapes[0].id)
+  const [order, setOrder] = useState(start?.boxes || [])
+  const [gift, setGift] = useState({ to: start?.to || '', from: start?.from || '', note: start?.note || '' })
+  const [showGift, setShowGift] = useState(Boolean(start?.to || start?.from || start?.note || params.get('gift')))
   const [shareState, setShareState] = useState('')
+  const [summaryInView, setSummaryInView] = useState(false)
 
   useEffect(() => { document.title = `Build Your Box | ${site.name}` }, [])
+  useEffect(() => {
+    try {
+      if (order.length) sessionStorage.setItem(STORE_KEY, encodeOrder({ boxes: order, shape, ...gift }))
+      else sessionStorage.removeItem(STORE_KEY)
+    } catch { /* storage unavailable: nothing to keep */ }
+  }, [order, shape, gift])
+  // Hide the phone order bar once the summary itself is on screen, so it never covers the send button.
+  useEffect(() => {
+    const el = document.getElementById('summary')
+    if (!el || !('IntersectionObserver' in window)) return undefined
+    const io = new IntersectionObserver(([e]) => setSummaryInView(e.isIntersecting))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   const slots = sizeById(size).pieces
   const used = piecesIn(counts)
@@ -196,7 +218,7 @@ export default function BuildBox() {
             </fieldset>
           </div>
 
-          <aside className="summary" aria-labelledby="summary-title">
+          <aside className="summary" id="summary" aria-labelledby="summary-title">
             <h2 id="summary-title" className="h3">Your order</h2>
             {order.length === 0 ? (
               <p className="muted">No boxes yet. Fill a box and add it here. You can add more than one.</p>
@@ -252,6 +274,12 @@ export default function BuildBox() {
           </aside>
         </div>
       </main>
+      {order.length > 0 && !summaryInView && (
+        <a className="order-bar" href="#summary">
+          <span>{order.reduce((n, b) => n + b.qty, 0)} box{order.reduce((n, b) => n + b.qty, 0) === 1 ? '' : 'es'} · <b>{formatPrice(total)}</b></span>
+          <span>View order ↓</span>
+        </a>
+      )}
       <Footer />
     </>
   )

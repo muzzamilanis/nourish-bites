@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import PromoBar from '../components/PromoBar.jsx'
 import CampaignSection from '../components/Campaign.jsx'
+import Img from '../components/Img.jsx'
 import { site, products, sizes, shapes, reviews, orderSteps, storageNotes, whatsappLink, formatPrice } from '../data/site.js'
 
 const squareCharge = shapes.find((s) => s.surcharge)?.surcharge
@@ -13,7 +14,7 @@ function ProductImage({ product }) {
     const { src, alt, width, height, caption } = product.image
     return (
       <figure className="card-media">
-        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+        <Img src={src} alt={alt} width={width} height={height} sizes="(max-width: 860px) 100vw, 360px" />
         {caption && <figcaption>{caption}</figcaption>}
       </figure>
     )
@@ -22,7 +23,7 @@ function ProductImage({ product }) {
   const parts = Object.keys(product.mix || {}).map((id) => products.find((p) => p.id === id)).filter((p) => p?.image)
   return (
     <figure className="card-media card-media--split">
-      {parts.map((p) => <img key={p.id} src={p.image.src} alt={p.image.alt} loading="lazy" decoding="async" />)}
+      {parts.map((p) => <Img key={p.id} src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="(max-width: 860px) 50vw, 180px" />)}
       <figcaption>Classic + Choco</figcaption>
     </figure>
   )
@@ -39,7 +40,7 @@ export default function Home() {
         <section className="hero">
           <div className="wrap hero-grid">
             <div className="hero-copy">
-              <img className="hero-logo" src={site.logo} alt={`${site.name} logo`} width="132" height="133" fetchpriority="high" />
+              <img className="hero-logo" src={site.logo} alt={`${site.name} logo`} width="132" height="133" />
               <div className="eyebrow">{site.tagline}</div>
               <h1>
                 {site.headline}
@@ -52,7 +53,7 @@ export default function Home() {
               </div>
             </div>
             <figure className="hero-media">
-              <img src="/img/boxes-lineup.webp" alt="Nourish Bites boxes of coconut-coated bites with the gift box and paper bag" width="825" height="1100" fetchpriority="high" />
+              <Img src="/img/boxes-lineup.webp" alt="Nourish Bites boxes of coconut-coated bites with the gift box and paper bag" width={825} height={1100} sizes="(max-width: 860px) 100vw, 520px" priority />
             </figure>
           </div>
         </section>
@@ -62,7 +63,7 @@ export default function Home() {
         <section className="section" id="story">
           <div className="wrap story">
             <figure className="story-media" data-reveal="up">
-              <img src="/img/seeds-roasting.webp" alt="Sesame, flax, pumpkin and sunflower seeds in the roasting pot" width="750" height="1000" loading="lazy" decoding="async" />
+              <Img src="/img/seeds-roasting.webp" alt="Sesame, flax, pumpkin and sunflower seeds in the roasting pot" width={750} height={1000} />
             </figure>
             <div className="story-copy" data-reveal="up">
               <p className="kicker">Our story</p>
@@ -136,7 +137,7 @@ export default function Home() {
               </div>
             </div>
             <figure className="gift-media" data-reveal="up">
-              <img src="/img/gift-box.webp" alt="Nourish Bites gift box with gold ribbon and a thank-you card" width="751" height="1000" loading="lazy" decoding="async" />
+              <Img src="/img/gift-box.webp" alt="Nourish Bites gift box with gold ribbon and a thank-you card" width={751} height={1000} />
             </figure>
           </div>
         </section>
