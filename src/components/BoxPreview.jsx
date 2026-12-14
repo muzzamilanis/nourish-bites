@@ -48,7 +48,7 @@ export default function BoxPreview() {
         ))}
       </div>
       <div className="hbx__seal">SEALED</div>
-      <Link to="/build" className="btn btn-gold" style={{ marginTop: 14 }}>Build this box</Link>
+      <Link to="/build" className="btn btn-gold" style={{ marginTop: 14 }}>Build your order</Link>
     </div>
   )
 }
@@ -58,7 +58,7 @@ export function BuildFab() {
   useEffect(() => {
     const onScroll = () => {
       const hero = document.querySelector('.hero')
-      const boxes = document.getElementById('boxes')
+      const boxes = document.getElementById('products')
       const pastHero = window.scrollY > ((hero?.offsetHeight || 420) * 0.7)
       let inBoxes = false
       if (boxes) {
@@ -73,7 +73,7 @@ export function BuildFab() {
   }, [])
   return (
     <Link className={`fab-build ${visible ? 'is-visible' : ''}`} to="/build">
-      <span aria-hidden="true">▣</span> Build a box
+      <span aria-hidden="true">▣</span> Build your order
     </Link>
   )
 }
