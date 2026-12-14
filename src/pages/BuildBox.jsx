@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
-import { site, products, sizes, whatsappLink, formatPrice } from '../data/site'
+import { site, products, sizes, shapes, whatsappLink, formatPrice } from '../data/site'
 
 const MAX_QTY = 20
 const key = (productId, sizeId) => `${productId}:${sizeId}`
@@ -10,6 +10,9 @@ const key = (productId, sizeId) => `${productId}:${sizeId}`
 export default function BuildBox() {
   const [params] = useSearchParams()
   const preset = products.find((p) => p.id === params.get('product'))
+  const [shape, setShape] = useState(shapes[0].id)
+  const shapeOpt = shapes.find((s) => s.id === shape)
+  const shapeLabel = shapeOpt.label
   const [qty, setQty] = useState(() => (preset ? { [key(preset.id, sizes[0].id)]: 1 } : {}))
 
   const change = (k, delta) =>
@@ -33,11 +36,14 @@ export default function BuildBox() {
       ),
     [qty],
   )
-  const total = lines.reduce((sum, l) => sum + l.subtotal, 0)
+  const packsTotal = lines.reduce((sum, l) => sum + l.subtotal, 0)
+  const surcharge = lines.length ? shapeOpt.surcharge || 0 : 0
+  const total = packsTotal + surcharge
 
   const message = [
     `Hi ${site.name}! I would like to order:`,
     ...lines.map((l) => `• ${l.n} × ${l.product.name} (${l.size.label}) @ ${formatPrice(l.unit)} = ${formatPrice(l.subtotal)}`),
+    surcharge ? `Shape: ${shapeLabel} (+${formatPrice(surcharge)})` : `Shape: ${shapeLabel}`,
     `Total: ${formatPrice(total)}`,
   ].join('\n')
 
@@ -53,6 +59,16 @@ export default function BuildBox() {
 
         <div className="builder-grid">
           <div className="flavor-pick">
+            <div className="option">
+              <b>Shape</b>
+              <div className="option-grid" role="radiogroup" aria-label="Shape" style={{ marginTop: 8 }}>
+                {shapes.map((s) => (
+                  <button type="button" role="radio" aria-checked={s.id === shape} key={s.id} className={`option ${s.id === shape ? 'active' : ''}`} onClick={() => setShape(s.id)}>
+                    {s.label}{s.surcharge ? ` (+${formatPrice(s.surcharge)} per order)` : ''}
+                  </button>
+                ))}
+              </div>
+            </div>
             {products.map((p) => (
               <div className="option" key={p.id}>
                 <b>{p.name}</b>
@@ -85,6 +101,7 @@ export default function BuildBox() {
             </ul>
             {lines.length > 0 && (
               <>
+                <p>Shape: {shapeLabel}{surcharge ? ` · +${formatPrice(surcharge)}` : ''}</p>
                 <p><b>Total: {formatPrice(total)}</b></p>
                 <button type="button" className="btn btn-ghost" style={{ width: '100%' }} onClick={() => setQty({})}>
                   Clear order

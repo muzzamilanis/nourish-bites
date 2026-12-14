@@ -1,6 +1,6 @@
 # Nourish Bites
 
-Brand site for Nourish Bites, handmade energy bites from Karachi (nuts, seeds and dates, roasted in desi ghee, no refined sugar). Orders go through WhatsApp.
+Brand site for Nourish Bites, handmade energy bites from Karachi (nuts, seeds and dates, roasted in desi ghee). Only the Classic bites are no-refined-sugar: the Choco coating is dark chocolate that contains sugar. Orders go through WhatsApp.
 
 Stack: **Vite + React + React Router**.
 
