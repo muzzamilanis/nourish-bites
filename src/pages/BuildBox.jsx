@@ -1,47 +1,44 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
-import { site, boxes, flavors, whatsappLink } from '../data/site'
+import Footer from '../components/Footer.jsx'
+import { site, products, sizes, whatsappLink, formatPrice } from '../data/site'
+
+const MAX_QTY = 20
+const key = (productId, sizeId) => `${productId}:${sizeId}`
 
 export default function BuildBox() {
   const [params] = useSearchParams()
-  const preset = params.get('box') || 'custom'
-  const startBox = boxes.find((b) => b.id === preset) || boxes[3]
+  const preset = products.find((p) => p.id === params.get('product'))
+  const [qty, setQty] = useState(() => (preset ? { [key(preset.id, sizes[0].id)]: 1 } : {}))
 
-  const [boxId, setBoxId] = useState(startBox.id)
-  const box = boxes.find((b) => b.id === boxId) || startBox
-  const [sizeId, setSizeId] = useState(box.sizes[0].id)
-  const [picked, setPicked] = useState(box.defaultFlavors || [])
-
-  const size = box.sizes.find((s) => s.id === sizeId) || box.sizes[0]
-  const maxFlavors = sizeId === 'l' ? 6 : 4
-
-  const selected = useMemo(
-    () => flavors.filter((f) => picked.includes(f.id)),
-    [picked],
-  )
-
-  function chooseBox(id) {
-    const next = boxes.find((b) => b.id === id)
-    setBoxId(id)
-    setSizeId(next.sizes[0].id)
-    setPicked(next.defaultFlavors ? [...next.defaultFlavors] : [])
-  }
-
-  function toggleFlavor(id) {
-    setPicked((curr) => {
-      if (curr.includes(id)) return curr.filter((x) => x !== id)
-      if (curr.length >= maxFlavors) return curr
-      return [...curr, id]
+  const change = (k, delta) =>
+    setQty((curr) => {
+      const next = Math.min(MAX_QTY, Math.max(0, (curr[k] || 0) + delta))
+      const copy = { ...curr }
+      if (next === 0) delete copy[k]
+      else copy[k] = next
+      return copy
     })
-  }
+
+  const lines = useMemo(
+    () =>
+      products.flatMap((p) =>
+        sizes
+          .filter((s) => qty[key(p.id, s.id)])
+          .map((s) => {
+            const n = qty[key(p.id, s.id)]
+            return { k: key(p.id, s.id), product: p, size: s, n, unit: p.prices[s.id], subtotal: n * p.prices[s.id] }
+          }),
+      ),
+    [qty],
+  )
+  const total = lines.reduce((sum, l) => sum + l.subtotal, 0)
 
   const message = [
-    `Hi ${site.name}!`,
-    `I want a ${box.name} (${size.label}, ${size.pieces}, $${size.price.toFixed(2)}).`,
-    selected.length
-      ? `Flavors: ${selected.map((f) => f.name).join(', ')}.`
-      : 'Please recommend flavors.',
+    `Hi ${site.name}! I would like to order:`,
+    ...lines.map((l) => `• ${l.n} × ${l.product.name} (${l.size.label}) @ ${formatPrice(l.unit)} = ${formatPrice(l.subtotal)}`),
+    `Total: ${formatPrice(total)}`,
   ].join('\n')
 
   return (
@@ -49,67 +46,58 @@ export default function BuildBox() {
       <Navbar />
       <main className="builder wrap">
         <p><Link to="/">← Back</Link></p>
-        <h1>Build a box</h1>
+        <h1>Build your order</h1>
         <p className="lede" style={{ margin: 0 }}>
-          Pick the box, size, and flavors. The last step is still WhatsApp — this page only writes the message for you.
+          Add the packs you want. We write the WhatsApp message for you, and confirm your order and delivery there.
         </p>
 
         <div className="builder-grid">
-          <div>
-            <h3>1. Box</h3>
-            <div className="option-grid">
-              {boxes.map((b) => (
-                <button key={b.id} className={`option ${b.id === boxId ? 'active' : ''}`} onClick={() => chooseBox(b.id)}>
-                  <b>{b.name}</b>
-                  <div>{b.kicker}</div>
-                </button>
-              ))}
-            </div>
-
-            <h3 style={{ marginTop: 28 }}>2. Size</h3>
-            <div className="option-grid">
-              {box.sizes.map((s) => (
-                <button key={s.id} className={`option ${s.id === sizeId ? 'active' : ''}`} onClick={() => setSizeId(s.id)}>
-                  <b>{s.label}</b> · {s.pieces} · ${s.price.toFixed(2)}
-                </button>
-              ))}
-            </div>
-
-            <h3 style={{ marginTop: 28 }}>3. Flavors ({picked.length}/{maxFlavors})</h3>
-            <div className="flavor-pick">
-              {flavors.map((f) => (
-                <label key={f.id}>
-                  <input
-                    type="checkbox"
-                    checked={picked.includes(f.id)}
-                    onChange={() => toggleFlavor(f.id)}
-                  />
-                  <span>
-                    <b>{f.name}</b>
-                    <div style={{ color: 'var(--muted)', fontSize: 13 }}>{f.notes}</div>
-                  </span>
-                </label>
-              ))}
-            </div>
-            {picked.length >= maxFlavors && (
-              <p className="warn">That size tops out at {maxFlavors} flavors. Uncheck one to swap.</p>
-            )}
+          <div className="flavor-pick">
+            {products.map((p) => (
+              <div className="option" key={p.id}>
+                <b>{p.name}</b>
+                <div style={{ color: 'var(--muted)', fontSize: 13, marginBottom: 8 }}>{p.blurb}</div>
+                {sizes.map((s) => {
+                  const k = key(p.id, s.id)
+                  const n = qty[k] || 0
+                  return (
+                    <div className="qty-row" key={k}>
+                      <span>{s.label} · {formatPrice(p.prices[s.id])}</span>
+                      <span className="qty">
+                        <button type="button" onClick={() => change(k, -1)} disabled={n === 0} aria-label={`Remove one ${p.name} ${s.label}`}>−</button>
+                        <output aria-live="polite">{n}</output>
+                        <button type="button" onClick={() => change(k, 1)} disabled={n >= MAX_QTY} aria-label={`Add one ${p.name} ${s.label}`}>+</button>
+                      </span>
+                    </div>
+                  )
+                })}
+              </div>
+            ))}
           </div>
 
           <aside className="summary">
-            <h3>Your box</h3>
-            <p>{box.name} · {size.label}</p>
-            <p>${size.price.toFixed(2)} · {size.pieces}</p>
+            <h3>Your order</h3>
+            {lines.length === 0 && <p>Nothing added yet.</p>}
             <ul>
-              {selected.map((f) => <li key={f.id}>{f.name}</li>)}
+              {lines.map((l) => (
+                <li key={l.k}>{l.n} × {l.product.name} ({l.size.label}) · {formatPrice(l.subtotal)}</li>
+              ))}
             </ul>
-            {selected.length === 0 && <p>No flavors selected yet.</p>}
-            <a className="btn btn-gold" href={whatsappLink(message)} target="_blank" rel="noreferrer" style={{ width: '100%', marginTop: 16 }}>
-              Send on WhatsApp
-            </a>
+            {lines.length > 0 && (
+              <>
+                <p><b>Total: {formatPrice(total)}</b></p>
+                <button type="button" className="btn btn-ghost" style={{ width: '100%' }} onClick={() => setQty({})}>
+                  Clear order
+                </button>
+                <a className="btn btn-gold" href={whatsappLink(message)} target="_blank" rel="noreferrer" style={{ width: '100%', marginTop: 12 }}>
+                  Send on WhatsApp
+                </a>
+              </>
+            )}
           </aside>
         </div>
       </main>
+      <Footer />
     </>
   )
 }
