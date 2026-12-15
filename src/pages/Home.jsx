@@ -56,7 +56,7 @@ export default function Home() {
             <figure className="photo photo--tall story-media" data-reveal="up">
               <Img src="/img/seeds-roasting-warm.webp" alt="Sesame, flax, pumpkin and sunflower seeds in the roasting pot" width={640} height={800} sizes="(max-width: 860px) 100vw, 520px" />
             </figure>
-            <div className="story-copy" data-reveal="up">
+            <div className="story-copy head-block" data-reveal="up">
               <p className="kicker">Our story</p>
               <h2>Handmade in {site.city}</h2>
               <blockquote className="pull-quote">{site.motto}</blockquote>
@@ -112,7 +112,7 @@ export default function Home() {
 
         <section className="section band-dark" id="gifts">
           <div className="wrap gift-row">
-            <div data-reveal="up">
+            <div className="head-block" data-reveal="up">
               <p className="kicker">Gift boxes</p>
               <h2 className="h2">Gifts and bulk orders</h2>
               <p className="muted">
@@ -120,7 +120,7 @@ export default function Home() {
                 Build a box, add the recipient&apos;s name and your note, and share the link or send it to us on WhatsApp.
                 For anything bigger, message us with what you need and we will put it together.
               </p>
-              <div className="actions" style={{ justifyContent: 'flex-start' }}>
+              <div className="actions">
                 <Link className="btn btn-gold" to="/build?gift=1">Build a gift box</Link>
                 <a className="btn btn-ghost-light" href={whatsappLink(`Hi ${site.name}! I want to send Nourish Bites as a gift.`)} target="_blank" rel="noreferrer">
                   Ask about a gift
