@@ -32,7 +32,7 @@ export default function CampaignSection() {
     <section className={`section campaign campaign--${c.theme}`} id={c.id} aria-labelledby={`${c.id}-title`}>
       {c.preview && <div className="campaign-preview">Preview: visitors only see this section while the campaign is live</div>}
       <div className="wrap campaign-grid">
-        <div>
+        <div className="head-block">
           {c.theme === 'ramadan' && <RamadanArt />}
           <p className="eyebrow">{c.eyebrow}</p>
           <h2 id={`${c.id}-title`}>{c.headline}</h2>
@@ -47,7 +47,7 @@ export default function CampaignSection() {
               ))}
             </ul>
           )}
-          <div className="actions" style={{ justifyContent: 'flex-start' }}>
+          <div className="actions">
             {c.cta && (ctaIsInternal
               ? <Link className="btn btn-gold" to={c.cta.href}>{c.cta.text}</Link>
               : <a className="btn btn-gold" href={c.cta.href}>{c.cta.text}</a>)}

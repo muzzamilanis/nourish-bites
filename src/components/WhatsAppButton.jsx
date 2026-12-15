@@ -1,9 +1,31 @@
+import { useEffect, useState } from 'react'
 import { site, whatsappLink } from '../data/site.js'
 
+// On phones the floating button tucks away while the visitor scrolls down, so it never sits on top of text
+// they are reading, and comes back as soon as they scroll up or stop near the top.
 export default function WhatsAppButton() {
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => {
+    const phone = window.matchMedia('(max-width: 860px)')
+    let last = window.scrollY
+    let ticking = false
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        const y = window.scrollY
+        if (!phone.matches || y < 120) setHidden(false)
+        else if (Math.abs(y - last) > 6) setHidden(y > last)
+        last = y
+        ticking = false
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
     <a
-      className="wa"
+      className={`wa ${hidden ? 'wa--away' : ''}`}
       href={whatsappLink(`Hi ${site.name}! I want to order.`)}
       target="_blank"
       rel="noreferrer"

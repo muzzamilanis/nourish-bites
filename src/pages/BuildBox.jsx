@@ -15,7 +15,7 @@ const STORE_KEY = 'nb-order'
 function savedOrder() {
   try { return decodeOrder(new URLSearchParams(sessionStorage.getItem(STORE_KEY) || '')) } catch { return null }
 }
-const FLAVOUR_COLOURS = { classic: 'var(--bite-classic)', choco: 'var(--bite-choco)' }
+const PRESET_THUMBS = Object.fromEntries(products.map((p) => [p.id, p.image?.src.replace(/\.webp$/, '-600.webp')]))
 
 function Stepper({ value, onDec, onInc, decDisabled, incDisabled, label }) {
   return (
@@ -27,21 +27,26 @@ function Stepper({ value, onDec, onInc, decDisabled, incDisabled, label }) {
   )
 }
 
-function BoxVisual({ counts, size, shape, onRemove }) {
+function BoxVisual({ counts, size, onRemove }) {
   const slots = sizeById(size).pieces
   const cells = flavours.flatMap((f) => Array.from({ length: counts[f.id] || 0 }, () => f))
   return (
-    <div className={`box-visual box-visual--${slots} box-visual--${shape}`} role="group" aria-label="Your box">
-      {Array.from({ length: slots }, (_, i) => {
-        const f = cells[i]
-        return f ? (
-          <button type="button" key={i} className="slot is-filled" style={{ '--bite': FLAVOUR_COLOURS[f.id] }} onClick={() => onRemove(f.id)} aria-label={`${f.short} piece, remove`} title={`Remove one ${f.short}`}>
-            <span className="bite" />
-          </button>
-        ) : (
-          <span key={i} className="slot" aria-hidden="true" />
-        )
-      })}
+    <div className={`gift-tray gift-tray--${slots}`}>
+      <div className="tray-grid" role="group" aria-label="Your box">
+        {Array.from({ length: slots }, (_, i) => {
+          const f = cells[i]
+          return f ? (
+            <button type="button" key={`${i}-${f.id}`} className="slot is-filled" onClick={() => onRemove(f.id)} aria-label={`${f.short} piece, remove`} title={`Remove one ${f.short}`}>
+              <img src={f.piece} alt="" width="120" height="120" loading="lazy" decoding="async" />
+            </button>
+          ) : (
+            <span key={i} className="slot" aria-hidden="true" />
+          )
+        })}
+      </div>
+      <span className="tray-ribbon tray-ribbon--v" aria-hidden="true" />
+      <span className="tray-ribbon tray-ribbon--h" aria-hidden="true" />
+      <img className="tray-seal" src={site.logo} alt="" width="72" height="72" aria-hidden="true" />
     </div>
   )
 }
@@ -152,11 +157,16 @@ export default function BuildBox() {
           <div className="builder-steps">
             <fieldset className="step-box">
               <legend><span className="step-n">1</span> Choose a box</legend>
-              <div className="option-grid option-grid--4">
+              <div className="preset-grid">
                 {PRESETS.map((p) => (
-                  <button type="button" key={p.id} className={`option ${preset === p.id ? 'active' : ''}`} aria-pressed={preset === p.id} onClick={() => pickPreset(p.id)}>
-                    <b>{p.label}</b>
-                    <small>{p.id === 'custom' ? 'Your own mix' : formatPrice(boxPrice(presetCounts(p.id, size)))}</small>
+                  <button type="button" key={p.id} className={`option preset ${preset === p.id ? 'active' : ''}`} aria-pressed={preset === p.id} onClick={() => pickPreset(p.id)}>
+                    {PRESET_THUMBS[p.id]
+                      ? <img className="preset-thumb" src={PRESET_THUMBS[p.id]} alt="" width="72" height="72" loading="lazy" decoding="async" />
+                      : <span className="preset-thumb preset-thumb--custom" aria-hidden="true">✎</span>}
+                    <span className="preset-text">
+                      <b>{p.label}</b>
+                      <small>{p.id === 'custom' ? 'Your own mix' : formatPrice(boxPrice(presetCounts(p.id, size)))}</small>
+                    </span>
                   </button>
                 ))}
               </div>
@@ -176,19 +186,23 @@ export default function BuildBox() {
 
             <fieldset className="step-box">
               <legend><span className="step-n">3</span> Fill your box</legend>
-              <BoxVisual counts={counts} size={size} shape={shape} onRemove={(id) => change(id, -1)} />
+              <BoxVisual counts={counts} size={size} onRemove={(id) => change(id, -1)} />
               <p className="capacity" aria-live="polite">
                 {full ? `Your box is full: ${mixText(counts)}.` : `${used} of ${slots} pieces · ${left} left to fill`}
               </p>
-              {flavours.map((f) => (
-                <div className="qty-row" key={f.id}>
-                  <span className="flavour-label">
-                    <i className="dot" style={{ background: FLAVOUR_COLOURS[f.id] }} aria-hidden="true" />
-                    <span><b>{f.name}</b><small>{f.blurb}</small><small>{formatPrice(f.piecePrice)} per piece</small></span>
-                  </span>
-                  <Stepper value={counts[f.id] || 0} label={f.short} onDec={() => change(f.id, -1)} onInc={() => change(f.id, 1)} decDisabled={!counts[f.id]} incDisabled={full} />
-                </div>
-              ))}
+              <div className="flavour-cards">
+                {flavours.map((f) => (
+                  <article className={`flavour-card ${counts[f.id] ? 'has-count' : ''}`} key={f.id}>
+                    {counts[f.id] > 0 && <span className="flavour-count" aria-hidden="true">{counts[f.id]}</span>}
+                    <img className="flavour-photo" src={f.piece} alt={`One ${f.short} piece`} width="240" height="240" loading="lazy" decoding="async" />
+                    <h3>{f.name}</h3>
+                    <p>{f.blurb}</p>
+                    <p className="flavour-price">{formatPrice(f.piecePrice)} per piece</p>
+                    <Stepper value={counts[f.id] || 0} label={f.short} onDec={() => change(f.id, -1)} onInc={() => change(f.id, 1)} decDisabled={!counts[f.id]} incDisabled={full} />
+                  </article>
+                ))}
+              </div>
+              <p className="photo-note">Photos are of our real pieces. Classic is shown as a ball and Choco as a square.</p>
               <div className="tool-row">
                 <button type="button" className="chip" onClick={() => setCounts((c) => fillEvenly(c, size))} disabled={full}>Fill evenly</button>
                 <button type="button" className="chip" onClick={() => setCounts(surpriseCounts(size))}>Surprise me</button>
