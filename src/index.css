@@ -14,8 +14,6 @@
   --sans: "Outfit", system-ui, sans-serif;
   --radius: 18px;
   --shadow: 0 18px 50px rgba(28, 58, 46, 0.12);
-  --bite-classic: #c9b48f;
-  --bite-choco: #4a2c1d;
 }
 
 * { box-sizing: border-box; }
@@ -356,22 +354,10 @@ button, input { font: inherit; }
 .step-box { border: 1px solid var(--line); background: var(--white); border-radius: var(--radius); padding: 20px; margin: 0; min-width: 0; }
 .step-box legend { font-family: var(--serif); font-size: 24px; color: var(--forest); font-weight: 600; padding: 0 6px; display: flex; align-items: center; gap: 10px; }
 .step-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--forest); color: var(--cream); font-family: var(--sans); font-size: 14px; }
-.option-grid--4 { grid-template-columns: repeat(4, 1fr); }
 .option { display: grid; gap: 2px; color: var(--ink); }
 .option small { color: var(--muted); }
-.box-visual { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 16px; background: #efe6d3; border: 2px solid #d9c9a8; border-radius: 16px; max-width: 360px; margin: 4px auto 10px; }
-.box-visual--16 { grid-template-columns: repeat(4, 1fr); max-width: 360px; }
-.slot { aspect-ratio: 1; border-radius: 10px; background: rgba(255, 255, 255, 0.55); border: 1px dashed #cdb98f; display: grid; place-items: center; padding: 0; }
-.slot.is-filled { border-style: solid; border-color: transparent; background: rgba(255, 255, 255, 0.35); cursor: pointer; }
-.bite { width: 78%; height: 78%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.45), transparent 45%), var(--bite); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18); animation: biteIn 0.25s ease; }
-.box-visual--squares .bite { border-radius: 18%; }
-.slot.is-filled:hover .bite { opacity: 0.6; }
-@keyframes biteIn { from { transform: scale(0.3); opacity: 0; } }
+@keyframes biteIn { from { transform: translateY(-14px) scale(0.6); opacity: 0; } }
 .capacity { text-align: center; font-weight: 500; color: var(--forest); margin: 0 0 8px; }
-.flavour-label { display: flex; gap: 10px; align-items: flex-start; }
-.flavour-label > span { display: grid; }
-.flavour-label small { color: var(--muted); font-size: 13px; }
-.dot { width: 14px; height: 14px; border-radius: 50%; flex: none; margin-top: 4px; }
 .tool-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .chip { border: 1px solid var(--forest); background: transparent; color: var(--forest); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: 14px; }
 .chip:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -397,7 +383,6 @@ button, input { font: inherit; }
 @media (max-width: 860px) {
   .campaign-grid { grid-template-columns: 1fr; }
   .campaign-img { height: 320px; }
-  .option-grid--4 { grid-template-columns: 1fr 1fr; }
   .summary { position: static; }
   .builder { padding-bottom: 110px; }
   .wa { width: 52px; height: 52px; right: 14px; bottom: 14px; }
@@ -499,9 +484,7 @@ button, input { font: inherit; }
 .band-dark .h2 { color: var(--cream); }
 .band-dark .muted { color: #d7d0c3; }
 .gift-row { grid-template-columns: 1fr 1fr; gap: 56px; }
-.collage { position: relative; padding-bottom: 18%; max-width: 520px; width: 100%; justify-self: center; }
-.collage-main { width: 72%; aspect-ratio: 4 / 5; }
-.collage-sub { position: absolute; right: 0; bottom: 0; width: 64%; aspect-ratio: 8 / 5; border: 6px solid var(--forest-deep); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6); }
+.gift-photo { aspect-ratio: 8 / 5; width: 100%; max-width: 580px; justify-self: center; background: #efe3cf; box-shadow: 0 36px 70px -26px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(196, 160, 86, 0.35); }
 
 /* How to order */
 .step { text-align: center; border: 0; box-shadow: 0 20px 44px -30px rgba(18, 38, 30, 0.45), 0 0 0 1px rgba(221, 212, 196, 0.7); }
@@ -522,10 +505,86 @@ button, input { font: inherit; }
   .hero-logo { width: 112px; }
   .story, .gift-row { grid-template-columns: 1fr; }
   .story { gap: 32px; }
-  .gift-row { gap: 40px; }
+  .gift-row { gap: 32px; }
   .steps { grid-template-columns: 1fr; }
+  /* Phones: less empty space between sections */
+  .hero { padding: 40px 0 28px; }
+  .section { padding: 56px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .photo img, .card-media img { transition: none; }
   .photo:hover img, .product-card:hover .card-media img { transform: none; }
 }
+
+/* ---- Box builder (after naobites.com): real photos in every slot ---- */
+.preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.preset { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 18px; transition: border-color 0.2s, box-shadow 0.2s; }
+.preset.active { border-color: var(--gold); background: var(--white); box-shadow: 0 14px 30px -18px rgba(154, 117, 49, 0.7); }
+.preset-thumb { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; flex: none; }
+.preset-thumb--custom { display: grid; place-items: center; background: var(--cream-2); color: var(--gold-ink); font-size: 26px; }
+.preset-text { display: grid; gap: 2px; }
+.preset-text b { font-size: 17px; color: var(--forest); }
+
+/* The box: a cream tray like the real white boxes, gold ribbon, logo seal */
+.gift-tray {
+  position: relative; max-width: 420px; margin: 6px auto 14px; padding: 18px; border-radius: 18px;
+  background: linear-gradient(145deg, #fbf6ec, #efe3cc);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 -10px 24px rgba(160, 128, 74, 0.18), 0 26px 50px -24px rgba(60, 42, 20, 0.55), 0 0 0 1px #e2d3b3;
+}
+.tray-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.slot {
+  position: relative; aspect-ratio: 1; border-radius: 50%; padding: 0; border: 0; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 42%, #e6d7bb 0 52%, #dccaa8 70%, #d2bd96 100%);
+  box-shadow: inset 0 4px 8px rgba(110, 82, 40, 0.28);
+}
+/* Paper cup: a white pleated ring under the piece */
+.slot.is-filled {
+  cursor: pointer;
+  background: repeating-conic-gradient(from 0deg, #ffffff 0 7deg, #ece6da 7deg 14deg);
+  box-shadow: 0 4px 10px -4px rgba(70, 50, 20, 0.45);
+}
+.slot img { width: 80%; height: 80%; object-fit: contain; filter: drop-shadow(0 4px 5px rgba(40, 25, 10, 0.35)); animation: biteIn 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.slot.is-filled:hover img, .slot.is-filled:focus-visible img { opacity: 0.55; }
+.tray-ribbon { position: absolute; background: linear-gradient(90deg, #b8913f, #e2c27a 45%, #b8913f); pointer-events: none; box-shadow: 0 2px 6px rgba(70, 50, 20, 0.35); }
+.tray-ribbon--v { top: -6px; bottom: -6px; left: 50%; width: 16px; transform: translateX(-50%); }
+.tray-ribbon--h { left: -6px; right: -6px; top: 50%; height: 16px; transform: translateY(-50%); background: linear-gradient(180deg, #b8913f, #e2c27a 45%, #b8913f); }
+.tray-seal {
+  position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 3px #f7efe0, 0 0 0 5px #c9a85d, 0 10px 22px -6px rgba(50, 35, 15, 0.6);
+}
+
+/* Flavour cards with a cut-out of the real piece */
+.flavour-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.flavour-card {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 14px 16px;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--white); transition: border-color 0.2s, box-shadow 0.2s;
+}
+.flavour-card.has-count { border-color: var(--gold); box-shadow: 0 14px 30px -20px rgba(154, 117, 49, 0.8); }
+.flavour-photo { width: 100%; max-width: 170px; aspect-ratio: 1; align-self: center; object-fit: contain; margin-bottom: 8px; filter: drop-shadow(0 10px 12px rgba(40, 25, 10, 0.25)); }
+.flavour-card h3 { font-family: var(--serif); font-size: 21px; color: var(--forest); margin: 0; font-weight: 600; }
+.flavour-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.flavour-card .flavour-price { color: var(--ink); font-weight: 600; margin: 4px 0 10px; }
+.flavour-card .qty { margin-top: auto; align-self: stretch; justify-content: space-between; }
+.flavour-count {
+  position: absolute; top: 10px; right: 10px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px;
+  display: grid; place-items: center; background: var(--gold); color: var(--forest-deep); font-weight: 700; font-size: 14px;
+}
+.photo-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+
+@media (max-width: 520px) {
+  .preset-grid { grid-template-columns: 1fr; }
+  .gift-tray { padding: 14px; }
+  .tray-grid { gap: 7px; }
+  .tray-seal { width: 58px; height: 58px; }
+  .flavour-cards { gap: 10px; }
+  .flavour-card { padding: 12px; }
+  .flavour-card h3 { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slot img { animation: none; }
+}
+
+/* Floating WhatsApp button: slides away while scrolling down on phones */
+.wa { transition: transform 0.3s ease, opacity 0.3s ease; }
+.wa--away { transform: translateY(90px); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .wa { transition: none; } }

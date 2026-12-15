@@ -130,14 +130,9 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <div className="collage" data-reveal="up">
-              <figure className="photo collage-main">
-                <Img src="/img/boxes-open.webp" alt="Classic Energy Bites in a Nourish Bites box with the logo sticker" width={600} height={750} sizes="(max-width: 860px) 72vw, 360px" />
-              </figure>
-              <figure className="photo collage-sub">
-                <Img src="/img/gift-box-ribbon.webp" alt="Nourish Bites gift box with gold ribbon and a thank-you card" width={751} height={470} sizes="(max-width: 860px) 62vw, 320px" />
-              </figure>
-            </div>
+            <figure className="photo gift-photo" data-reveal="up">
+              <Img src="/img/gift-box-clean.webp" alt="Nourish Bites gift box with gold ribbon, the logo seal and a thank-you card" width={1000} height={625} sizes="(max-width: 860px) 100vw, 560px" />
+            </figure>
           </div>
         </section>
 

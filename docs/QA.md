@@ -20,7 +20,9 @@ Tested 14 Dec 2026 on the production build (`npm run build` + `vite preview`) in
 | Accessibility | Done | axe-core (WCAG 2 A/AA + best practice): 0 violations on `/`, `/build`, `/?preview=ramadan` |
 | Production build | Done | `npm run build` passes; `npm test` 9/9 pass |
 
-15 Dec 2026, photo and layout rework (new crops and colour, centred hero, square product cards, dark gift band): `npm run build` and `npm test` pass. Not yet checked in a browser.
+15 Dec 2026, photo and layout rework (new crops and colour, centred hero, square product cards, dark gift band): `npm run build` and `npm test` pass. Checked on the deploy preview at phone width.
+
+15 Dec 2026, second pass: real piece photos in the box builder (box with ribbon and seal, flavour cards, preset photos), clean gift box photo, less empty space on phones, WhatsApp button slides away while scrolling down on phones. `npm run build` and `npm test` pass.
 
 ## Needs the owner
 - Real customer reviews with permission to show them

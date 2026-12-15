@@ -55,6 +55,8 @@ export const products = [
     prices: { 250: 800, 500: 1600 },
     // Price per piece in the box builder. 8 × 100 = 800 (250g), 16 × 100 = 1,600 (500g).
     piecePrice: 100,
+    // One real piece cut out of the product photo, used in the box builder.
+    piece: '/img/piece-classic.webp',
     image: { src: '/img/classic-bites.webp', alt: 'Coconut-coated Classic Energy Bites in paper cups', width: 700, height: 700 },
   },
   {
@@ -64,6 +66,7 @@ export const products = [
     blurb: 'Date-sweetened centre, dark chocolate coating.',
     prices: { 250: 1000, 500: 2000 },
     piecePrice: 125,
+    piece: '/img/piece-choco.webp',
     // Only photos of the square version exist so far, so the caption says so.
     image: { src: '/img/choco-bites.webp', alt: 'Choco Bites made as squares, topped with coconut', width: 620, height: 620, caption: 'Shown as squares' },
   },
@@ -114,7 +117,7 @@ export const campaigns = [
     description:
       'Handmade energy bites for iftar and suhoor, and boxes to send to family and friends this Ramadan. Message us on WhatsApp to order.',
     promoText: 'Ramadan Mubarak · Order Ramadan boxes on WhatsApp',
-    images: [{ src: '/img/gift-box-ribbon.webp', alt: 'Nourish Bites gift box with ribbon and thank-you card', width: 751, height: 470 }],
+    images: [{ src: '/img/gift-box-clean.webp', alt: 'Nourish Bites gift box with gold ribbon and a thank-you card', width: 1000, height: 625 }],
     cta: { text: 'Order for Ramadan', href: '/build' },
     whatsappText: 'Hi Nourish Bites! I would like to order for Ramadan.',
     bulkText: 'Hi Nourish Bites! I would like to ask about a Ramadan bulk or corporate order.',

@@ -49,7 +49,9 @@ Preview before it goes live: open `/?preview=ramadan`. A gold bar marks it as a 
 
 ### Images
 
-Photos are in `public/img` as WebP, each with a `-600.webp` copy for phones. They are cropped to fixed shapes so the page stays even: product cards are square (1:1), the story and gift photos are portrait (4:5), the gift box is wide (8:5). Each one is also warmed up (less blue, a little brighter) to match the cream and green palette. `docs/photos-before-after.jpg` shows the originals next to the new crops.
+Photos are in `public/img` as WebP, each with a `-600.webp` copy for phones. They are cropped to fixed shapes so the page stays even: product cards are square (1:1), the story photo is portrait (4:5), the gift box is wide (8:5). Each one is also warmed up (less blue, a little brighter) to match the cream and green palette. `docs/photos-before-after.jpg` shows the originals next to the new crops.
+
+The gift box photo (`gift-box-clean.webp`) was straightened and moved off the glass table onto a plain warm background, with a soft shadow; the box, bites, ribbon and card are untouched (`docs/gift-box-before-after.jpg`). The box builder uses `piece-classic.webp` and `piece-choco.webp`: one real piece cut out of each product photo (240px, transparent edges), shown in every slot of the box and on the flavour cards. If you reshoot, replace those two with a single piece shot from straight above on a white plate.
 
 To add or replace one (ImageMagick), crop to the shape first, then grade and save both sizes:
 
@@ -70,7 +72,7 @@ The current photos are phone snapshots on patterned cloth and a glass table. Cro
 2. **Choco Bites as balls:** the site still shows squares, captioned as such.
 3. **One bite cut in half:** shows the nuts and seeds inside; this is what makes the reference site's cards work.
 4. **The Combo box:** the card now shows the Classic and Choco photos side by side.
-5. **The gift box on a plain surface:** the current one sits on a reflective glass table with a patterned cloth under it.
+5. **The gift box on a plain surface:** the current photo was cleaned up digitally, but the clear lid still shows reflections. A new shot in daylight, lid off or angled away from the window, would be much sharper.
 
 Same surface, same light and the same angle for every product, shot a little wider than needed so it can be cropped square.
 
