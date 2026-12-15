@@ -49,7 +49,30 @@ Preview before it goes live: open `/?preview=ramadan`. A gold bar marks it as a 
 
 ### Images
 
-Photos are in `public/img` as WebP, each with a `-600.webp` copy for phones. Originals are in the project's asset folder. To add one: `convert in.jpg -auto-orient -strip -resize 1000x1000\> -quality 78 public/img/name.webp` and the same with `-resize 600x` for `name-600.webp`.
+Photos are in `public/img` as WebP, each with a `-600.webp` copy for phones. They are cropped to fixed shapes so the page stays even: product cards are square (1:1), the story and gift photos are portrait (4:5), the gift box is wide (8:5). Each one is also warmed up (less blue, a little brighter) to match the cream and green palette. `docs/photos-before-after.jpg` shows the originals next to the new crops.
+
+To add or replace one (ImageMagick), crop to the shape first, then grade and save both sizes:
+
+```bash
+convert in.jpg -auto-orient -gravity center -crop 1:1 +repage \
+  -channel R -evaluate multiply 1.05 -channel B -evaluate multiply 0.92 +channel \
+  -modulate 107,112,100 -sigmoidal-contrast 3.5,45% -strip -resize 1000x1000\> -quality 82 public/img/name.webp
+convert public/img/name.webp -resize 600x -quality 80 public/img/name-600.webp
+```
+
+Use `-crop 4:5` for a portrait photo. In `site.js`, set the image's `width` and `height` to the new file's size.
+
+#### Reshoot list
+
+The current photos are phone snapshots on patterned cloth and a glass table. Cropping and colour fix what they can, but they can't match the reference site's styled shots. In order of impact:
+
+1. **Classic Bites, square, from above:** a full box on a plain wooden board or linen, daylight from a window at the side, no flash.
+2. **Choco Bites as balls:** the site still shows squares, captioned as such.
+3. **One bite cut in half:** shows the nuts and seeds inside; this is what makes the reference site's cards work.
+4. **The Combo box:** the card now shows the Classic and Choco photos side by side.
+5. **The gift box on a plain surface:** the current one sits on a reflective glass table with a patterned cloth under it.
+
+Same surface, same light and the same angle for every product, shot a little wider than needed so it can be cropped square.
 
 ### Share links
 

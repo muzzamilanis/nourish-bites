@@ -10,21 +10,11 @@ import { site, products, sizes, shapes, reviews, orderSteps, storageNotes, whats
 const squareCharge = shapes.find((s) => s.surcharge)?.surcharge
 
 function ProductImage({ product }) {
-  if (product.image) {
-    const { src, alt, width, height, caption } = product.image
-    return (
-      <figure className="card-media">
-        <Img src={src} alt={alt} width={width} height={height} sizes="(max-width: 860px) 100vw, 360px" />
-        {caption && <figcaption>{caption}</figcaption>}
-      </figure>
-    )
-  }
-  // The Combo has no photo of its own yet: show the two products it contains, side by side.
-  const parts = Object.keys(product.mix || {}).map((id) => products.find((p) => p.id === id)).filter((p) => p?.image)
+  const { src, alt, width, height, caption } = product.image
   return (
-    <figure className="card-media card-media--split">
-      {parts.map((p) => <Img key={p.id} src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="(max-width: 860px) 50vw, 180px" />)}
-      <figcaption>Classic + Choco</figcaption>
+    <figure className="card-media">
+      <Img src={src} alt={alt} width={width} height={height} sizes="(max-width: 860px) 100vw, 360px" />
+      {caption && <figcaption className="badge">{caption}</figcaption>}
     </figure>
   )
 }
@@ -38,23 +28,24 @@ export default function Home() {
 
       <main>
         <section className="hero">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <img className="hero-logo" src={site.logo} alt={`${site.name} logo`} width="132" height="133" />
-              <div className="eyebrow">{site.tagline}</div>
-              <h1>
-                {site.headline}
-                <em>{site.motto}</em>
-              </h1>
-              <p className="lede">{site.subhead} Handmade in {site.city}.</p>
-              <div className="actions">
-                <a className="btn btn-gold" href="#products">Explore products</a>
-                <Link className="btn btn-ghost" to="/build">Build your box</Link>
-              </div>
+          <div className="top-scene" aria-hidden="true">
+            <span className="top-scene__orb top-scene__orb--gold-a" />
+            <span className="top-scene__orb top-scene__orb--green-a" />
+            <span className="top-scene__orb top-scene__orb--gold-b" />
+          </div>
+          <div className="wrap hero-center">
+            <img className="hero-logo" src={site.logo} alt={`${site.name} logo`} width="150" height="151" />
+            <p className="eyebrow">{site.tagline}</p>
+            <h1>
+              {site.headline}
+              <em>{site.motto}</em>
+            </h1>
+            <p className="lede">{site.subhead} Handmade in {site.city}.</p>
+            <div className="actions">
+              <a className="btn btn-gold" href="#products">Explore products</a>
+              <Link className="btn btn-ghost" to="/build">Build your box</Link>
             </div>
-            <figure className="hero-media">
-              <Img src="/img/boxes-lineup.webp" alt="Nourish Bites boxes of coconut-coated bites with the gift box and paper bag" width={825} height={1100} sizes="(max-width: 860px) 100vw, 520px" priority />
-            </figure>
+            <p className="hero-note">Orders go straight to us on WhatsApp</p>
           </div>
         </section>
 
@@ -62,18 +53,19 @@ export default function Home() {
 
         <section className="section" id="story">
           <div className="wrap story">
-            <figure className="story-media" data-reveal="up">
-              <Img src="/img/seeds-roasting.webp" alt="Sesame, flax, pumpkin and sunflower seeds in the roasting pot" width={750} height={1000} />
+            <figure className="photo photo--tall story-media" data-reveal="up">
+              <Img src="/img/seeds-roasting-warm.webp" alt="Sesame, flax, pumpkin and sunflower seeds in the roasting pot" width={640} height={800} sizes="(max-width: 860px) 100vw, 520px" />
             </figure>
             <div className="story-copy" data-reveal="up">
               <p className="kicker">Our story</p>
               <h2>Handmade in {site.city}</h2>
+              <blockquote className="pull-quote">{site.motto}</blockquote>
               <p>
                 Nourish Bites makes handmade energy bites from nuts, seeds and dates,
                 roasted in desi ghee. Our Classic bites have no refined sugar.
               </p>
               <p>
-                We wanted a snack that is easy to reach for and good to eat. <strong>{site.motto}</strong>{' '}
+                We wanted a snack that is easy to reach for and good to eat.
                 Orders come straight to us on WhatsApp, where we confirm your order and delivery details with you.
               </p>
             </div>
@@ -97,16 +89,18 @@ export default function Home() {
                   <div className="card-body">
                     <h3>{p.name}</h3>
                     <p>{p.blurb}</p>
-                    <dl className="price-row">
+                    <ul className="price-list">
                       {sizes.map((s) => (
-                        <div key={s.id}>
-                          <dt>{s.label} <small>(about {s.pieces} pieces)</small></dt>
-                          <dd>{formatPrice(p.prices[s.id])}</dd>
-                        </div>
+                        <li key={s.id}>
+                          <span className="spark" aria-hidden="true">✧</span>
+                          <b>{s.label}</b>
+                          <span className="price-meta">· about {s.pieces} pieces</span>
+                          <span className="price-pill">{formatPrice(p.prices[s.id])}</span>
+                        </li>
                       ))}
-                    </dl>
+                    </ul>
                     <div className="card-actions">
-                      <Link className="btn btn-dark" to={`/build?product=${p.id}`}>Order this</Link>
+                      <Link className="btn btn-outline" to={`/build?product=${p.id}`}>Order this box <span aria-hidden="true">→</span></Link>
                       <a className="text-link" href={whatsappLink(`Hi ${site.name}! I have a question about ${p.name}.`)} target="_blank" rel="noreferrer">Ask on WhatsApp</a>
                     </div>
                   </div>
@@ -116,7 +110,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" id="gifts">
+        <section className="section band-dark" id="gifts">
           <div className="wrap gift-row">
             <div data-reveal="up">
               <p className="kicker">Gift boxes</p>
@@ -127,18 +121,23 @@ export default function Home() {
                 For anything bigger, message us with what you need and we will put it together.
               </p>
               <div className="actions" style={{ justifyContent: 'flex-start' }}>
-                <Link className="btn btn-dark" to="/build?gift=1">Build a gift box</Link>
-                <a className="btn btn-ghost" href={whatsappLink(`Hi ${site.name}! I want to send Nourish Bites as a gift.`)} target="_blank" rel="noreferrer">
+                <Link className="btn btn-gold" to="/build?gift=1">Build a gift box</Link>
+                <a className="btn btn-ghost-light" href={whatsappLink(`Hi ${site.name}! I want to send Nourish Bites as a gift.`)} target="_blank" rel="noreferrer">
                   Ask about a gift
                 </a>
-                <a className="btn btn-ghost" href={whatsappLink(`Hi ${site.name}! I want to ask about a bulk or corporate order.`)} target="_blank" rel="noreferrer">
+                <a className="btn btn-ghost-light" href={whatsappLink(`Hi ${site.name}! I want to ask about a bulk or corporate order.`)} target="_blank" rel="noreferrer">
                   Bulk and corporate orders
                 </a>
               </div>
             </div>
-            <figure className="gift-media" data-reveal="up">
-              <Img src="/img/gift-box.webp" alt="Nourish Bites gift box with gold ribbon and a thank-you card" width={751} height={1000} />
-            </figure>
+            <div className="collage" data-reveal="up">
+              <figure className="photo collage-main">
+                <Img src="/img/boxes-open.webp" alt="Classic Energy Bites in a Nourish Bites box with the logo sticker" width={600} height={750} sizes="(max-width: 860px) 72vw, 360px" />
+              </figure>
+              <figure className="photo collage-sub">
+                <Img src="/img/gift-box-ribbon.webp" alt="Nourish Bites gift box with gold ribbon and a thank-you card" width={751} height={470} sizes="(max-width: 860px) 62vw, 320px" />
+              </figure>
+            </div>
           </div>
         </section>
 

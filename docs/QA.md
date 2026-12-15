@@ -5,7 +5,7 @@ Tested 14 Dec 2026 on the production build (`npm run build` + `vite preview`) in
 | Feature | Status | Verification |
 |---|---|---|
 | Homepage | Done | All sections render; no broken images; no console errors; no horizontal scroll at 390/768/1024px |
-| Product catalogue | Done | 3 products from `site.js` with owner photos (Choco photo captioned "Shown as squares"; Combo shows its two parts) |
+| Product catalogue | Done | 3 products from `site.js` with owner photos, cropped square and colour-graded (Choco captioned "Shown as squares"; Combo image is the Classic and Choco photos side by side) |
 | Product pricing | Done | 250g/500g PKR prices from `site.js`; `npm test` checks full boxes reproduce 800/1,600, 1,000/2,000, 900/1,800 |
 | Build Your Box | Done | Presets, size, fill, shape, quantity, multiple boxes, gift fields: driven end-to-end in the browser |
 | Quantity controls | Done | Can't go below 0 or past the box size; box quantity 1–20; tap a piece to remove it; empty box; fill evenly; surprise me |
@@ -20,11 +20,13 @@ Tested 14 Dec 2026 on the production build (`npm run build` + `vite preview`) in
 | Accessibility | Done | axe-core (WCAG 2 A/AA + best practice): 0 violations on `/`, `/build`, `/?preview=ramadan` |
 | Production build | Done | `npm run build` passes; `npm test` 9/9 pass |
 
+15 Dec 2026, photo and layout rework (new crops and colour, centred hero, square product cards, dark gift band): `npm run build` and `npm test` pass. Not yet checked in a browser.
+
 ## Needs the owner
 - Real customer reviews with permission to show them
 - Storage advice (fridge or room temperature, how long)
 - Ramadan dates and any offer; then set `mode: 'auto'`
-- Photos: Choco Bites as balls, the Combo, labelled 250g vs 500g boxes
+- Photos: reshoots listed in the README (Classic on a plain surface, Choco as balls, a bite cut in half, the Combo, the gift box), labelled 250g vs 500g boxes
 - Vector logo (the detailed logo is hard to read at favicon size)
 - Delivery areas, charges and lead time
 - Instagram feed: embedding posts needs a Meta app and access token (Instagram Graph API). The site links to the account instead.

@@ -55,7 +55,7 @@ export const products = [
     prices: { 250: 800, 500: 1600 },
     // Price per piece in the box builder. 8 × 100 = 800 (250g), 16 × 100 = 1,600 (500g).
     piecePrice: 100,
-    image: { src: '/img/classic-balls.webp', alt: 'Coconut-coated Classic Energy Bites in a white box', width: 1000, height: 750 },
+    image: { src: '/img/classic-bites.webp', alt: 'Coconut-coated Classic Energy Bites in paper cups', width: 700, height: 700 },
   },
   {
     id: 'choco',
@@ -65,7 +65,7 @@ export const products = [
     prices: { 250: 1000, 500: 2000 },
     piecePrice: 125,
     // Only photos of the square version exist so far, so the caption says so.
-    image: { src: '/img/choco-squares.webp', alt: 'Choco Bites made as squares, in a box', width: 675, height: 900, caption: 'Shown as squares' },
+    image: { src: '/img/choco-bites.webp', alt: 'Choco Bites made as squares, topped with coconut', width: 620, height: 620, caption: 'Shown as squares' },
   },
   {
     id: 'combo',
@@ -75,6 +75,8 @@ export const products = [
     prices: { 250: 900, 500: 1800 },
     // Box builder preset: half Classic, half Choco (4 + 4 or 8 + 8 pieces).
     mix: { classic: 0.5, choco: 0.5 },
+    // No photo of a Combo box yet: this image is the Classic and Choco photos side by side.
+    image: { src: '/img/combo-bites.webp', alt: 'Classic Energy Bites and Choco Bites side by side', width: 700, height: 700, caption: 'Classic + Choco' },
   },
 ]
 
@@ -112,7 +114,7 @@ export const campaigns = [
     description:
       'Handmade energy bites for iftar and suhoor, and boxes to send to family and friends this Ramadan. Message us on WhatsApp to order.',
     promoText: 'Ramadan Mubarak · Order Ramadan boxes on WhatsApp',
-    images: [{ src: '/img/gift-box.webp', alt: 'Nourish Bites gift box with ribbon and thank-you card', width: 751, height: 1000 }],
+    images: [{ src: '/img/gift-box-ribbon.webp', alt: 'Nourish Bites gift box with ribbon and thank-you card', width: 751, height: 470 }],
     cta: { text: 'Order for Ramadan', href: '/build' },
     whatsappText: 'Hi Nourish Bites! I would like to order for Ramadan.',
     bulkText: 'Hi Nourish Bites! I would like to ask about a Ramadan bulk or corporate order.',
